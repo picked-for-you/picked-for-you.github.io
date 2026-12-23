@@ -4,49 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Picked For You — Handpicked Products & Honest Reviews</title>
-<meta name="description" content="Picked For You finds and reviews useful products, gadgets and everyday essentials — handpicked deals, honest opinions, no fluff.">
+<meta name="description" content="Picked For You finds and reviews useful products — makeup, beauty, toys, tech, home essentials and daily deals. Honest opinions, trusted official stores.">
 <style>
-  :root{--ink:#17202a;--muted:#5b6b7a;--brand:#ff7a1a;--brand2:#ffb347;--bg:#fffaf4;--card:#ffffff;--line:#f0e2d4}
-  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  header{background:linear-gradient(135deg,#17202a,#243447);color:#fff;padding:20px 6vw}
-  .logo{font-size:28px;font-weight:800;letter-spacing:.2px}.logo span{color:var(--brand2)}
-  nav{margin-top:10px;display:flex;gap:18px;flex-wrap:wrap}nav a{color:#dbe6f0;text-decoration:none;font-weight:600}nav a:hover{color:#fff}
-  .hero{padding:64px 6vw 40px;max-width:1080px;margin:auto}
-  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 16px}
-  .hero h1 em{color:var(--brand);font-style:normal}
-  .hero p{font-size:19px;color:var(--muted);max-width:720px}
-  .btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:14px}
-  section{max-width:1080px;margin:auto;padding:28px 6vw}
-  h2{font-size:30px;margin:0 0 18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(23,32,42,.05)}
-  .card h3{margin:0 0 8px;font-size:21px}.card p{color:var(--muted);margin:0}
-  .icon{font-size:34px;margin-bottom:12px}
-  .note{background:#fff;border:1px dashed var(--brand);border-radius:18px;padding:24px;color:var(--muted)}
-  .product{padding:0;overflow:hidden;display:flex;flex-direction:column}
-  .product img{width:100%;height:220px;object-fit:cover;display:block;background:#f6efe6}
-  .visual{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#243447,#17202a);color:#fff;font-size:64px}
-  .visual small{font-size:14px;font-weight:700;color:#dbe6f0}
-  .pros{margin:4px 0;padding-left:20px;color:var(--muted)}
-  .product .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .store{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
-  .price{font-size:22px;font-weight:800}
-  .buy{margin-top:auto;display:block;text-align:center;background:var(--brand);color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:800}
-  .buy:hover{background:#e8660d}
-  .trust{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  :root{--ink:#1b2430;--muted:#64748b;--brand:#ff7a1a;--brand2:#ffb347;--pink:#ec4899;--bg:#fffaf4;--card:#fff;--line:#f3e3d3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{position:sticky;top:0;z-index:10;background:rgba(23,32,42,.96);color:#fff;padding:16px 6vw;backdrop-filter:blur(8px)}
+  .logo{font-size:28px;font-weight:900;letter-spacing:.2px}.logo span{background:linear-gradient(90deg,var(--brand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:#cbd5e1;font-size:14px;margin-top:2px}
+  .cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .cat{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
+  .cat:hover{background:rgba(255,255,255,.18);color:#fff}
+  .cat.active{background:linear-gradient(90deg,var(--brand),var(--pink));border-color:transparent;color:#fff}
+  .hero{padding:56px 6vw 28px;max-width:1120px;margin:auto;text-align:center}
+  .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 14px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:19px;color:var(--muted);max-width:740px;margin:auto}
+  section{max-width:1120px;margin:auto;padding:28px 6vw}
+  h2{font-size:30px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
   .trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--muted)}
-  footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);max-width:1080px;margin:24px auto 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(27,36,48,.07);display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(27,36,48,.12)}
+  .card img{width:100%;height:220px;object-fit:cover;display:block;background:#f6efe6}
+  .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .store{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--brand)}
+  .card h3{margin:0;font-size:21px;line-height:1.3}
+  .card p{color:var(--muted);margin:0}
+  .pros{margin:4px 0;padding-left:20px;color:var(--muted)}
+  .price{font-size:20px;font-weight:900}
+  .buy{margin-top:auto;display:block;text-align:center;background:linear-gradient(90deg,var(--brand),#ff5e3a);color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:900}
+  .buy:hover{filter:brightness(1.05)}
+  .empty{background:#fff;border:1px dashed var(--brand);border-radius:20px;padding:32px;text-align:center;color:var(--muted);display:none}
+  .empty strong{color:var(--ink);font-size:20px}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .how .card{padding:24px}
+  .note{background:#fff;border:1px dashed var(--brand);border-radius:20px;padding:24px;color:var(--muted)}
+  footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);max-width:1120px;margin:24px auto 0;text-align:center}
   footer strong{color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">Picked <span>For You</span></div>
-  <nav>
-    <a href="#featured">Featured picks</a>
-    <a href="#categories">Categories</a>
-    <a href="#how">How we pick</a>
-    <a href="#about">About</a>
+  <div class="tagline">Handpicked products · Honest reviews · Trusted official stores</div>
+  <nav class="cats" aria-label="Product categories">
+    <button class="cat active" data-filter="all">🏠 Home</button>
+    <button class="cat" data-filter="tech">📱 Tech &amp; Gadgets</button>
+    <button class="cat" data-filter="makeup">💄 Makeup</button>
+    <button class="cat" data-filter="beauty">✨ Beauty</button>
+    <button class="cat" data-filter="toys">🧸 Toys</button>
+    <button class="cat" data-filter="home">🏡 Home &amp; Kitchen</button>
+    <button class="cat" data-filter="fashion">👗 Fashion</button>
+    <button class="cat" data-filter="deals">🏷️ Daily Deals</button>
   </nav>
 </header>
 
@@ -54,30 +66,18 @@
   <div class="hero">
     <h1>Good products,<br><em>picked for you.</em></h1>
     <p>We search, compare and review useful products so you can buy with confidence — honest opinions, clear pros and cons, and deals worth your money.</p>
-    <a class="btn" href="#featured">See featured picks</a>
-  </div>
-
-  <section id="featured">
-    <h2>Featured picks</h2>
     <div class="trust">
       <span>✓ Official stores only</span>
       <span>✓ Secure checkout on the retailer's site</span>
       <span>✓ Honest pros &amp; cons</span>
     </div>
-    <!-- Product card template — copy for each product:
-    <article class="card product">
-      <img src="PRODUCT-IMAGE-URL" alt="PRODUCT NAME">
-      <div class="body">
-        <div class="store">Amazon</div>
-        <h3>Product name</h3>
-        <p>One or two honest lines about why we picked it.</p>
-        <div class="price">Check price on Amazon</div>
-        <a class="buy" href="YOUR-AFFILIATE-LINK" target="_blank" rel="sponsored nofollow noopener">Buy this product →</a>
-      </div>
-    </article>
-    -->
-    <div class="grid">
-      <article class="card product">
+  </div>
+
+  <section id="products">
+    <h2 id="section-title">Featured picks</h2>
+    <p class="sub" id="section-sub">Our latest handpicked products. Tap a category above to see only that topic.</p>
+    <div class="grid" id="product-grid">
+      <article class="card product" data-category="tech">
         <img src="edifier-mr3-illustration.webp" alt="Illustration of black bookshelf studio monitor speakers with copper woofers on a desk">
         <div class="body">
           <div class="store">Amazon · Tech &amp; Gadgets</div>
@@ -94,22 +94,16 @@
         </div>
       </article>
     </div>
-    <p style="color:var(--muted)">More picks coming soon. Every “Buy this product” button opens the original product page on a trusted official store, so you can check the price and buy safely there.</p>
-  </section>
-
-  <section id="categories">
-    <h2>Browse by category</h2>
-    <div class="grid">
-      <article class="card"><div class="icon">📱</div><h3>Tech &amp; Gadgets</h3><p>Phones, accessories and smart devices that actually make life easier.</p></article>
-      <article class="card"><div class="icon">🏠</div><h3>Home &amp; Kitchen</h3><p>Everyday essentials for a cleaner, cosier, better-organised home.</p></article>
-      <article class="card"><div class="icon">👗</div><h3>Fashion &amp; Beauty</h3><p>Style and self-care picks that look good and feel good.</p></article>
-      <article class="card"><div class="icon">🏷️</div><h3>Daily Deals</h3><p>Price drops and offers we think are genuinely worth a look.</p></article>
+    <div class="empty" id="empty-state">
+      <strong>Coming soon in this category</strong>
+      <p>We are picking the best products for this topic. Check back soon — or tap Home to see all picks.</p>
     </div>
   </section>
 
   <section id="how">
     <h2>How we pick</h2>
-    <div class="grid">
+    <p class="sub">Simple, honest, no fluff.</p>
+    <div class="how">
       <article class="card"><h3>1. We compare</h3><p>Features, price and real user reviews — side by side, in plain language.</p></article>
       <article class="card"><h3>2. We check value</h3><p>Cheap is not always good value. We look for quality that lasts.</p></article>
       <article class="card"><h3>3. We tell you straight</h3><p>Clear pros, clear cons, and who each product is — and is not — for.</p></article>
@@ -119,7 +113,7 @@
   <section id="about">
     <h2>About Picked For You</h2>
     <div class="note">
-      <p>Picked For You is a small, independent product-discovery site. New reviews and deal round-ups are on the way — check back soon.</p>
+      <p>Picked For You is a small, independent product-discovery site. Every “Buy this product” button opens the original product page on a trusted official store — such as Amazon, Adobe or Adidas — so you can check the price and buy safely there.</p>
       <p><strong>Affiliate disclosure:</strong> Some links on this site may be affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. It helps keep the site running, and it never changes our honest opinion.</p>
     </div>
   </section>
@@ -129,5 +123,27 @@
   <strong>Picked For You</strong> · Handpicked products, honest reviews, daily deals.<br>
   © 2026 Picked For You. All rights reserved.
 </footer>
+
+<script>
+  const names = {all:'Featured picks', tech:'Tech & Gadgets', makeup:'Makeup', beauty:'Beauty', toys:'Toys', home:'Home & Kitchen', fashion:'Fashion', deals:'Daily Deals'};
+  const buttons = document.querySelectorAll('.cat');
+  const cards = document.querySelectorAll('.product');
+  const empty = document.getElementById('empty-state');
+  const title = document.getElementById('section-title');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    title.textContent = names[f] || 'Featured picks';
+    let visible = 0;
+    cards.forEach(card => {
+      const show = f === 'all' || card.dataset.category === f;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  }));
+</script>
 </body>
 </html>
