@@ -50,6 +50,8 @@
   .price{font-size:20px;font-weight:900}
   .buy{margin-top:auto;display:block;text-align:center;background:var(--brand);color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:900}
   .buy:hover{filter:brightness(1.05)}
+  .share{margin-top:10px;display:block;width:100%;text-align:center;background:#fff;color:var(--brand);border:2px dashed var(--brand);padding:12px 18px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer}
+  .share:hover{background:var(--bg)}
   .empty{background:#fff;border:1px dashed var(--brand);border-radius:20px;padding:32px;text-align:center;color:var(--muted);display:none}
   .empty strong{color:var(--ink);font-size:20px}
   .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
@@ -95,7 +97,7 @@
     <h2 id="section-title">Featured picks</h2>
     <p class="sub" id="section-sub">Our latest handpicked products. Tap a category above to see only that topic.</p>
     <div class="grid" id="product-grid">
-      <article class="card product" data-category="tech" data-gender="him">
+      <article class="card product" id="edifier-mr3-speakers" data-category="tech" data-gender="him">
         <img id="speaker-main" src="edifier-mr3-illustration.webp" alt="AI-generated image of black bookshelf studio monitor speakers with copper woofers">
         <div class="thumbs">
           <img src="edifier-mr3-illustration.webp" alt="Front view" onclick="document.getElementById('speaker-main').src=this.src">
@@ -114,6 +116,7 @@
           <p><small>AI-generated illustration shown — see real photos on Amazon.</small></p>
           <div class="price">Check price on Amazon</div>
           <a class="buy" href="https://www.amazon.com/Edifier-Certified-Bluetooth-Bookshelf-Loudspeakers/dp/B0DGXTBQTY?pd_rd_w=5hNkM&amp;content-id=amzn1.sym.6e7060d3-e855-4b1f-ac6f-596383a3b87e&amp;pf_rd_p=6e7060d3-e855-4b1f-ac6f-596383a3b87e&amp;pf_rd_r=1EM88K2MTXS89HDRDFRZ&amp;pd_rd_wg=nizel&amp;pd_rd_r=5ddcd5c8-3826-4eec-96a8-934aa99447da&amp;pd_rd_i=B0DGXTBQTY&amp;th=1&amp;linkCode=ll2&amp;tag=nafiulone20-20&amp;linkId=03261369d082fae5bba6b8682cb6abca&amp;language=en_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl" target="_blank" rel="sponsored nofollow noopener">Buy this product on Amazon →</a>
+          <button class="share" type="button" onclick="shareProduct('Edifier MR3 Powered Studio Monitor Speakers','edifier-mr3-speakers',this)">🔗 Share this product</button>
         </div>
       </article>
     </div>
@@ -182,6 +185,21 @@
     document.body.dataset.gender = activeGender;
     applyFilters(true);
   }));
+  async function shareProduct(name, id, btn) {
+    const url = location.origin + location.pathname + '#' + id;
+    const original = btn.textContent;
+    try {
+      if (navigator.share) {
+        await navigator.share({title: name + ' — Picked For You', text: 'Check this pick: ' + name, url});
+      } else {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = '✓ Link copied!';
+        setTimeout(() => btn.textContent = original, 2000);
+      }
+    } catch (e) {
+      try { await navigator.clipboard.writeText(url); btn.textContent = '✓ Link copied!'; setTimeout(() => btn.textContent = original, 2000); } catch (_) {}
+    }
+  }
 </script>
 </body>
 </html>
