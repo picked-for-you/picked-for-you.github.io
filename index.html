@@ -23,6 +23,15 @@
   .card h3{margin:0 0 8px;font-size:21px}.card p{color:var(--muted);margin:0}
   .icon{font-size:34px;margin-bottom:12px}
   .note{background:#fff;border:1px dashed var(--brand);border-radius:18px;padding:24px;color:var(--muted)}
+  .product{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .product img{width:100%;height:220px;object-fit:cover;display:block;background:#f6efe6}
+  .product .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .store{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+  .price{font-size:22px;font-weight:800}
+  .buy{margin-top:auto;display:block;text-align:center;background:var(--brand);color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+  .buy:hover{background:#e8660d}
+  .trust{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  .trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--muted)}
   footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);max-width:1080px;margin:24px auto 0}
   footer strong{color:var(--ink)}
 </style>
@@ -31,6 +40,7 @@
 <header>
   <div class="logo">Picked <span>For You</span></div>
   <nav>
+    <a href="#featured">Featured picks</a>
     <a href="#categories">Categories</a>
     <a href="#how">How we pick</a>
     <a href="#about">About</a>
@@ -41,8 +51,32 @@
   <div class="hero">
     <h1>Good products,<br><em>picked for you.</em></h1>
     <p>We search, compare and review useful products so you can buy with confidence — honest opinions, clear pros and cons, and deals worth your money.</p>
-    <a class="btn" href="#categories">Browse categories</a>
+    <a class="btn" href="#featured">See featured picks</a>
   </div>
+
+  <section id="featured">
+    <h2>Featured picks</h2>
+    <div class="trust">
+      <span>✓ Official stores only</span>
+      <span>✓ Secure checkout on the retailer's site</span>
+      <span>✓ Honest pros &amp; cons</span>
+    </div>
+    <!-- Product card template — copy for each product:
+    <article class="card product">
+      <img src="PRODUCT-IMAGE-URL" alt="PRODUCT NAME">
+      <div class="body">
+        <div class="store">Amazon</div>
+        <h3>Product name</h3>
+        <p>One or two honest lines about why we picked it.</p>
+        <div class="price">Check price on Amazon</div>
+        <a class="buy" href="YOUR-AFFILIATE-LINK" target="_blank" rel="sponsored nofollow noopener">Buy this product →</a>
+      </div>
+    </article>
+    -->
+    <div class="note">
+      <p><strong>First picks coming soon.</strong> Every product here will have a photo, a short honest review, and a “Buy this product” button that opens the original product page on a trusted official store — such as Amazon, Adobe or Adidas — so you can check the price and buy safely there.</p>
+    </div>
+  </section>
 
   <section id="categories">
     <h2>Browse by category</h2>
