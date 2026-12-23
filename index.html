@@ -6,16 +6,26 @@
 <title>Picked For You — Handpicked Products & Honest Reviews</title>
 <meta name="description" content="Picked For You finds and reviews useful products — makeup, beauty, toys, tech, home essentials and daily deals. Honest opinions, trusted official stores.">
 <style>
-  :root{--ink:#1b2430;--muted:#64748b;--brand:#ff7a1a;--brand2:#ffb347;--pink:#ec4899;--bg:#fffaf4;--card:#fff;--line:#f3e3d3}
+  :root{--ink:#24351f;--muted:#64748b;--brand:#2f5d2a;--brand2:#7a9b6d;--pink:#ec4899;--bg:#f3f7ed;--card:#fff;--line:#dcebd2}
+  body[data-gender="her"]{--ink:#3b1020;--brand:#ec4899;--brand2:#f0abfc;--bg:#fdf2f8;--line:#fbcfe8}
+  body[data-gender="all"]{--bg:linear-gradient(160deg,#f3f7ed,#fdf2f8)}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  header{position:sticky;top:0;z-index:10;background:rgba(23,32,42,.96);color:#fff;padding:16px 6vw;backdrop-filter:blur(8px)}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);color:var(--ink);padding:16px 6vw;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .logo{font-size:28px;font-weight:900;letter-spacing:.2px}.logo span{background:linear-gradient(90deg,var(--brand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tagline{color:#cbd5e1;font-size:14px;margin-top:2px}
+  .tagline{color:var(--muted);font-size:14px;margin-top:2px}
   .cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .cat{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
-  .cat:hover{background:rgba(255,255,255,.18);color:#fff}
-  .cat.active{background:linear-gradient(90deg,var(--brand),var(--pink));border-color:transparent;color:#fff}
+  .cat{border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
+  .cat:hover{transform:translateY(-1px)}
+  .cat.active{background:var(--brand);border-color:transparent;color:#fff}
+  .gender{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .gender button{flex:1;min-width:140px;padding:13px 18px;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;border:2px dashed transparent;background:#fff;color:var(--ink)}
+  .gender .him{border-color:#a7c796;box-shadow:0 4px 0 #7a9b6d}
+  .gender .her{border-color:#f0abfc;box-shadow:0 4px 0 #f0abfc}
+  .gender .everyone{border-color:#e5e7eb;box-shadow:0 4px 0 #e5e7eb}
+  .gender button.active.him{background:#2f5d2a;color:#fff}
+  .gender button.active.her{background:#ec4899;color:#fff}
+  .gender button.active.everyone{background:#24351f;color:#fff}
   .hero{padding:56px 6vw 28px;max-width:1120px;margin:auto;text-align:center}
   .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 14px}
   .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -26,7 +36,7 @@
   .trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
   .trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--muted)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(27,36,48,.07);display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+  .card{background:var(--card);border:2px dashed var(--line);border-radius:26px 26px 26px 8px;overflow:hidden;box-shadow:0 10px 28px rgba(27,36,48,.07);display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
   .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(27,36,48,.12)}
   .card img{width:100%;height:220px;object-fit:cover;display:block;background:#f6efe6}
   .thumbs{display:flex;gap:8px;padding:10px 18px 0}
@@ -38,7 +48,7 @@
   .card p{color:var(--muted);margin:0}
   .pros{margin:4px 0;padding-left:20px;color:var(--muted)}
   .price{font-size:20px;font-weight:900}
-  .buy{margin-top:auto;display:block;text-align:center;background:linear-gradient(90deg,var(--brand),#ff5e3a);color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:900}
+  .buy{margin-top:auto;display:block;text-align:center;background:var(--brand);color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:900}
   .buy:hover{filter:brightness(1.05)}
   .empty{background:#fff;border:1px dashed var(--brand);border-radius:20px;padding:32px;text-align:center;color:var(--muted);display:none}
   .empty strong{color:var(--ink);font-size:20px}
@@ -49,10 +59,15 @@
   footer strong{color:var(--ink)}
 </style>
 </head>
-<body>
+<body data-gender="all">
 <header>
   <div class="logo">Picked <span>For You</span></div>
   <div class="tagline">Handpicked products · Honest reviews · Trusted official stores</div>
+  <div class="gender" aria-label="Choose for him or for her">
+    <button class="everyone active" data-gender="all">🏠 Everyone</button>
+    <button class="him" data-gender="him">🌿 For Him</button>
+    <button class="her" data-gender="her">✿ For Her</button>
+  </div>
   <nav class="cats" aria-label="Product categories">
     <button class="cat active" data-filter="all">🏠 Home</button>
     <button class="cat" data-filter="tech">📱 Tech &amp; Gadgets</button>
@@ -80,7 +95,7 @@
     <h2 id="section-title">Featured picks</h2>
     <p class="sub" id="section-sub">Our latest handpicked products. Tap a category above to see only that topic.</p>
     <div class="grid" id="product-grid">
-      <article class="card product" data-category="tech">
+      <article class="card product" data-category="tech" data-gender="him">
         <img id="speaker-main" src="edifier-mr3-illustration.webp" alt="AI-generated image of black bookshelf studio monitor speakers with copper woofers">
         <div class="thumbs">
           <img src="edifier-mr3-illustration.webp" alt="Front view" onclick="document.getElementById('speaker-main').src=this.src">
@@ -135,22 +150,37 @@
 <script>
   const names = {all:'Featured picks', tech:'Tech & Gadgets', makeup:'Makeup', beauty:'Beauty', toys:'Toys', home:'Home & Kitchen', fashion:'Fashion', deals:'Daily Deals'};
   const buttons = document.querySelectorAll('.cat');
+  const genderButtons = document.querySelectorAll('.gender button');
   const cards = document.querySelectorAll('.product');
   const empty = document.getElementById('empty-state');
   const title = document.getElementById('section-title');
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    buttons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    title.textContent = names[f] || 'Featured picks';
+  const sub = document.getElementById('section-sub');
+  let activeCategory = 'all';
+  let activeGender = 'all';
+  function applyFilters(scroll) {
+    title.textContent = names[activeCategory] || 'Featured picks';
+    sub.textContent = activeGender === 'him' ? '🌿 Green picks for him — tech, gadgets and cool finds.' : activeGender === 'her' ? '✿ Pink picks for her — makeup, beauty and cute finds.' : 'Our latest handpicked products. Tap a category above to see only that topic.';
     let visible = 0;
     cards.forEach(card => {
-      const show = f === 'all' || card.dataset.category === f;
+      const show = (activeCategory === 'all' || card.dataset.category === activeCategory) && (activeGender === 'all' || card.dataset.gender === activeGender || card.dataset.gender === 'all');
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
     empty.style.display = visible ? 'none' : 'block';
-    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    if (scroll) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.filter;
+    applyFilters(true);
+  }));
+  genderButtons.forEach(btn => btn.addEventListener('click', () => {
+    genderButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeGender = btn.dataset.gender;
+    document.body.dataset.gender = activeGender;
+    applyFilters(true);
   }));
 </script>
 </body>
