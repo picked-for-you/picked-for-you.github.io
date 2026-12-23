@@ -188,16 +188,20 @@
   async function shareProduct(name, id, btn) {
     const url = location.origin + location.pathname + '#' + id;
     const original = btn.textContent;
-    try {
-      if (navigator.share) {
-        await navigator.share({title: name + ' — Picked For You', text: 'Check this pick: ' + name, url});
-      } else {
-        await navigator.clipboard.writeText(url);
-        btn.textContent = '✓ Link copied!';
-        setTimeout(() => btn.textContent = original, 2000);
-      }
-    } catch (e) {
-      try { await navigator.clipboard.writeText(url); btn.textContent = '✓ Link copied!'; setTimeout(() => btn.textContent = original, 2000); } catch (_) {}
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    if (copied) {
+      btn.textContent = '✓ Link copied!';
+      setTimeout(() => btn.textContent = original, 2500);
+    }
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      try { await navigator.share({title: name + ' — Picked For You', text: 'Check this pick: ' + name, url}); } catch (e) {}
     }
   }
 </script>
