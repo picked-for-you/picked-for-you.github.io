@@ -8,7 +8,7 @@
 <style>
   :root{--ink:#24351f;--muted:#64748b;--brand:#2f5d2a;--brand2:#7a9b6d;--pink:#ec4899;--bg:#f3f7ed;--card:#fff;--line:#dcebd2}
   body[data-gender="her"]{--ink:#3b1020;--brand:#ec4899;--brand2:#f0abfc;--bg:#fdf2f8;--line:#fbcfe8}
-  body[data-gender="all"]{--bg:linear-gradient(160deg,#f3f7ed,#fdf2f8)}
+  body[data-gender="all"]{--ink:#102a43;--brand:#38bdf8;--brand2:#bae6fd;--bg:linear-gradient(180deg,#ffffff,#e0f2fe);--line:#bae6fd}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
   header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);color:var(--ink);padding:16px 6vw;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -22,10 +22,10 @@
   .gender button{flex:1;min-width:140px;padding:13px 18px;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;border:2px dashed transparent;background:#fff;color:var(--ink)}
   .gender .him{border-color:#a7c796;box-shadow:0 4px 0 #7a9b6d}
   .gender .her{border-color:#f0abfc;box-shadow:0 4px 0 #f0abfc}
-  .gender .everyone{border-color:#e5e7eb;box-shadow:0 4px 0 #e5e7eb}
+  .gender .everyone{border-color:#bae6fd;box-shadow:0 4px 0 #7dd3fc}
   .gender button.active.him{background:#2f5d2a;color:#fff}
   .gender button.active.her{background:#ec4899;color:#fff}
-  .gender button.active.everyone{background:#24351f;color:#fff}
+  .gender button.active.everyone{background:#38bdf8;color:#fff}
   .hero{padding:56px 6vw 28px;max-width:1120px;margin:auto;text-align:center}
   .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 14px}
   .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
